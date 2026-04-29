@@ -67,9 +67,40 @@
 </template>
 
 <script>
-import Chart from 'chart.js/auto'
+import {
+  Chart,
+  LineController,
+  LineElement,
+  PointElement,
+  LinearScale,
+  CategoryScale,
+  BarController,
+  BarElement,
+  DoughnutController,
+  ArcElement,
+  Legend,
+  Tooltip,
+  Title,
+  Filler
+} from 'chart.js'
 import { getAllLikes, getStatistics, getLikeLevel } from '@theme/util/like.js'
 import Icon from '@theme/global-components/Icon.vue'
+
+Chart.register(
+  LineController,
+  LineElement,
+  PointElement,
+  LinearScale,
+  CategoryScale,
+  BarController,
+  BarElement,
+  DoughnutController,
+  ArcElement,
+  Legend,
+  Tooltip,
+  Title,
+  Filler
+)
 
 export default {
   name: 'Statistics',
@@ -80,7 +111,8 @@ export default {
     return {
       trendChart: null,
       likesChart: null,
-      hotChart: null
+      hotChart: null,
+      chartsInitialized: false
     }
   },
   computed: {
@@ -133,23 +165,59 @@ export default {
     }
   },
   mounted() {
-    this.$nextTick(() => {
-      this.initCharts()
-    })
+    this.initChartsSafe()
   },
   beforeDestroy() {
     this.destroyCharts()
   },
   methods: {
     destroyCharts() {
-      if (this.trendChart) this.trendChart.destroy()
-      if (this.likesChart) this.likesChart.destroy()
-      if (this.hotChart) this.hotChart.destroy()
+      if (this.trendChart) {
+        try { this.trendChart.destroy() } catch(e) {}
+        this.trendChart = null
+      }
+      if (this.likesChart) {
+        try { this.likesChart.destroy() } catch(e) {}
+        this.likesChart = null
+      }
+      if (this.hotChart) {
+        try { this.hotChart.destroy() } catch(e) {}
+        this.hotChart = null
+      }
+      this.chartsInitialized = false
+    },
+    initChartsSafe() {
+      if (this.chartsInitialized) return
+      
+      const tryInit = () => {
+        if (this.$refs.trendChart && this.$refs.likesChart && this.$refs.hotChart) {
+          this.initCharts()
+          this.chartsInitialized = true
+        } else {
+          setTimeout(tryInit, 100)
+        }
+      }
+      
+      this.$nextTick(() => {
+        setTimeout(tryInit, 200)
+      })
     },
     initCharts() {
-      this.initTrendChart()
-      this.initLikesChart()
-      this.initHotChart()
+      try {
+        this.initTrendChart()
+      } catch(e) {
+        console.error('Trend chart init failed:', e)
+      }
+      try {
+        this.initLikesChart()
+      } catch(e) {
+        console.error('Likes chart init failed:', e)
+      }
+      try {
+        this.initHotChart()
+      } catch(e) {
+        console.error('Hot chart init failed:', e)
+      }
     },
     getChartColors() {
       const isDark = document.documentElement.classList.contains('dark')
@@ -417,7 +485,16 @@ export default {
 
 .chart-container
   height: 300px
+  width: 100%
   position: relative
+  background: var(--theme-card-background)
+  border: 1px solid var(--theme-border-color)
+  border-radius: 4px
+  padding: 10px
+  box-sizing: border-box
+  canvas
+    width: 100% !important
+    height: 100% !important
 
 .ranking-list
   display: flex
