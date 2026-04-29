@@ -10,6 +10,7 @@
       <slot name="main">
         <Home v-if="$page.pageType === 'home'" />
         <Archive v-else-if="$page.pageType === 'archive'" />
+        <CalendarArchive v-else-if="$page.pageType === 'calendarArchive'" />
         <Category v-else-if="$page.pageType === 'category'" />
         <CategoryItem v-else-if="$page.pageType === 'categoryItem'" />
         <Tag v-else-if="$page.pageType === 'tag'" />
@@ -25,6 +26,7 @@
 <script>
 import Home from '@theme/components/Home.vue'
 import Archive from '@theme/components/Archive.vue'
+import CalendarArchive from '@theme/components/CalendarArchive.vue'
 import Category from '@theme/components/Category.vue'
 import Tag from '@theme/components/Tag.vue'
 import CategoryItem from '@theme/components/CategoryItem.vue'
@@ -39,6 +41,7 @@ export default {
   components: {
     Home,
     Archive,
+    CalendarArchive,
     Category,
     Tag,
     CategoryItem,
