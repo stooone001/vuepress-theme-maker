@@ -15,6 +15,7 @@
         <Tag v-else-if="$page.pageType === 'tag'" />
         <TagItem v-else-if="$page.pageType === 'tagItem'" />
         <FriendLink v-else-if="$page.pageType === 'friendLink'" />
+        <Statistics v-else-if="$page.pageType === 'statistics'" />
         <Post v-else></Post>
       </slot> 
     </div>
@@ -31,6 +32,7 @@ import CategoryItem from '@theme/components/CategoryItem.vue'
 import TagItem from '@theme/components/TagItem.vue'
 import Post from '@theme/components/Post.vue'
 import FriendLink from '@theme/components/FriendLink.vue'
+import Statistics from '@theme/components/Statistics.vue'
 import SideBar from '@theme/components/SideBar.vue'
 import SvgSprite from '@theme/components/SvgSprite.vue'
 import { resolveSidebarItems } from '../util'
@@ -46,6 +48,7 @@ export default {
     Post,
     SideBar,
     FriendLink,
+    Statistics,
     SvgSprite
   },
   data () {

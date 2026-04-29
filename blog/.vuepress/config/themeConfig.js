@@ -9,6 +9,7 @@ module.exports = {
     { text: '🔥 Animation', link: '/categories/animation/' },
     { text: '📽 Old Time', link: '/categories/oldtime/' },
     { text: '🔗 friend-links', link: '/friend-links/' },
+    { text: '📊 Statistics', link: '/statistics/' },
   ],
   searchPlaceholder: 'Search',
   searchMaxSuggestions: 10,
