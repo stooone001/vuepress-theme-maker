@@ -34,6 +34,8 @@ module.exports = (options = {}, context) => ({
       return $page.pageType = 'home';
     } else if ($page.path === '/friend-links/') {
       return $page.pageType = 'friendLink';
+    } else if ($page.path === '/statistics/') {
+      return $page.pageType = 'statistics';
     }
     if ($page.pid === 'post') {
       const { _strippedContent } = $page;
