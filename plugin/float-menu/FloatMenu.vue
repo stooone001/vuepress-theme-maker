@@ -7,7 +7,7 @@
       <span class="icon-sidebar" @click="handleToggleSideBar" v-if="width < narrowWidth"></span>
       <span class="icon-toc" v-if="$page.pid === 'post'" @click="toggleToc"></span>
       <span class="icon-search" @click.stop="toggleSearch"></span>
-      
+      <span class="icon-clock" v-if="$page.pid === 'post'" @click="toggleReadingSettings" title="阅读设置"></span>
     </div>
     <div class="float-menu" @click="toggleMenu">
       <svg
@@ -89,6 +89,9 @@ export default {
     },
     handleToggleSideBar() {
       this.$eventBus.$emit('EV_TOGGLE_SIDE_BAR')
+    },
+    toggleReadingSettings() {
+      this.$eventBus.$emit('EV_TOGGLE_READING_SETTINGS')
     }
   }
 }

@@ -1,3 +1,26 @@
+const STORAGE_KEY = 'vuepress-reading-time-settings'
+
+const DEFAULT_SETTINGS = {
+  readingTimeThreshold: 30,
+  readingWarningThreshold: 60,
+  wordPerminute: {
+    cn: 300,
+    en: 160
+  }
+}
+
+function getStoredSettings() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY)
+    if (saved) {
+      return { ...DEFAULT_SETTINGS, ...JSON.parse(saved) }
+    }
+  } catch (e) {
+    // ignore
+  }
+  return DEFAULT_SETTINGS
+}
+
 export default {
   data() {
     return {
@@ -6,7 +29,8 @@ export default {
       readingTimer: null,
       isReadingTimeout: false,
       showReadingWarning: false,
-      readingProgress: 0
+      readingProgress: 0,
+      _settings: getStoredSettings()
     }
   },
   computed: {
@@ -14,10 +38,10 @@ export default {
       return this.$page.readingTime || 5
     },
     readingTimeThreshold() {
-      return this.$themeConfig.readingTimeThreshold || 30
+      return this._settings.readingTimeThreshold || DEFAULT_SETTINGS.readingTimeThreshold
     },
     readingWarningThreshold() {
-      return this.$themeConfig.readingWarningThreshold || 60
+      return this._settings.readingWarningThreshold || DEFAULT_SETTINGS.readingWarningThreshold
     },
     readingStyleLevel() {
       const minutes = this.currentReadingTime / 60
@@ -29,14 +53,25 @@ export default {
     }
   },
   mounted() {
+    this._settings = getStoredSettings()
     if (this.$page.pid === 'post') {
       this.startReadingTimer()
+    }
+    
+    if (this.$eventBus) {
+      this.$eventBus.$on('EV_READING_SETTINGS_UPDATED', this._handleSettingsUpdate)
     }
   },
   beforeDestroy() {
     this.stopReadingTimer()
+    if (this.$eventBus) {
+      this.$eventBus.$off('EV_READING_SETTINGS_UPDATED', this._handleSettingsUpdate)
+    }
   },
   methods: {
+    _handleSettingsUpdate(settings) {
+      this._settings = { ...DEFAULT_SETTINGS, ...settings }
+    },
     startReadingTimer() {
       this.readingStartTime = Date.now()
       this.readingTimer = setInterval(() => {

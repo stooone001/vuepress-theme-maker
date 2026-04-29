@@ -76,6 +76,10 @@
           <span class="article-stats__label">文章字数：</span>
           <span class="article-stats__value article-stats__value--wordcount">{{ $page.wordCount }} 字</span>
         </div>
+        <div class="article-stats__item article-stats__item--settings" @click="openReadingSettings">
+          <span class="article-stats__settings-icon">⚙️</span>
+          <span class="article-stats__label">阅读设置</span>
+        </div>
       </div>
       
       <div class="article-footer">
@@ -104,6 +108,8 @@
         </div>
       </div>
     </transition>
+    
+    <ReadingTimeSettings :visible.sync="showReadingSettings" />
   </div>
 </template>
 
@@ -113,6 +119,7 @@ import PostMeta from '@theme/components/PostMeta.vue'
 import PostNav from '@theme/components/PostNav.vue'
 import Reward from '@theme/components/Reward.vue'
 import Comments from '@theme/components/Comments.vue'
+import ReadingTimeSettings from '@theme/components/ReadingTimeSettings.vue'
 import readingTime from '@theme/mixins/readingTime.js'
 
 export default {
@@ -123,7 +130,13 @@ export default {
     PostMeta,
     Comments,
     PostNav,
-    Reward
+    Reward,
+    ReadingTimeSettings
+  },
+  data() {
+    return {
+      showReadingSettings: false
+    }
   },
   computed: {
     isShowReward() {
@@ -143,6 +156,16 @@ export default {
       return `${this.$themeConfig.hostname}${this.$page.path}`;
     }
   },
+  mounted() {
+    if (this.$eventBus) {
+      this.$eventBus.$on('EV_TOGGLE_READING_SETTINGS', this._handleToggleReadingSettings)
+    }
+  },
+  beforeDestroy() {
+    if (this.$eventBus) {
+      this.$eventBus.$off('EV_TOGGLE_READING_SETTINGS', this._handleToggleReadingSettings)
+    }
+  },
   methods: {
     closeWarning() {
       this.showReadingWarning = false
@@ -150,6 +173,12 @@ export default {
     resetAndCloseWarning() {
       this.showReadingWarning = false
       this.resetReadingTimer()
+    },
+    openReadingSettings() {
+      this.showReadingSettings = true
+    },
+    _handleToggleReadingSettings() {
+      this.showReadingSettings = !this.showReadingSettings
     }
   }
 }
@@ -262,6 +291,18 @@ export default {
       background var(--theme-accent-color-01)
       padding 0.2rem 0.6rem
       border-radius 4px
+  
+  &__item--settings
+    cursor pointer
+    padding 0.5rem 1rem
+    border-radius 4px
+    transition background-color 0.2s ease
+    
+    &:hover
+      background var(--theme-accent-color-01)
+  
+  &__settings-icon
+    font-size 1rem
 
 .article-footer
   padding: 0 2.15rem;
