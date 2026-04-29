@@ -22,6 +22,8 @@ module.exports = (options = {}, context) => ({
   extendPageData($page) {
     if ($page.path === '/archives/') {
       return $page.pageType = 'archive';
+    } else if ($page.path === '/calendar/') {
+      return $page.pageType = 'calendarArchive';
     } else if ($page.path === '/categories/') {
       return $page.pageType = 'category';
     } else if (/^\/categories\/\w/.test($page.path)) {
@@ -43,12 +45,20 @@ module.exports = (options = {}, context) => ({
     }
   },
   additionalPages() {
-    const pages = [{
-      path: '/archives/',
-      frontmatter: {
-        title: 'Archive'
+    const pages = [
+      {
+        path: '/archives/',
+        frontmatter: {
+          title: 'Archive'
+        }
+      },
+      {
+        path: '/calendar/',
+        frontmatter: {
+          title: 'Calendar Archive'
+        }
       }
-    }];
+    ];
     return pages;
   }
 })
