@@ -53,6 +53,9 @@
         <Reward v-if="isShowReward"/>
       </div>
       <div class="article-footer">
+        <div class="article-like-section">
+          <Like :path="$page.path" />
+        </div>
         <PostTag v-if="$frontmatter.tags" :tags="$frontmatter.tags" />
         <PostNav/>
         <Comments/>
@@ -67,6 +70,8 @@ import PostMeta from '@theme/components/PostMeta.vue'
 import PostNav from '@theme/components/PostNav.vue'
 import Reward from '@theme/components/Reward.vue'
 import Comments from '@theme/components/Comments.vue'
+import Like from '@theme/components/Like.vue'
+import { recordView } from '@theme/util/like.js'
 export default {
   name: 'Post',
   components: {
@@ -74,7 +79,11 @@ export default {
     PostMeta,
     Comments,
     PostNav,
-    Reward
+    Reward,
+    Like
+  },
+  mounted() {
+    recordView(this.$page.path)
   },
   computed: {
     isShowReward() {
@@ -158,6 +167,11 @@ export default {
   border-color: var(--theme-border-color);
   .vssue
     padding: 10px 0;
+.article-like-section
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--theme-border-color);
+  display: flex;
+  justify-content: center;
 .article-hr
   margin: .7rem 0 1rem;
   height: 2px;
