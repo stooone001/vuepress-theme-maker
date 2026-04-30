@@ -35,6 +35,7 @@ function getAbsoluteTop(dom) {
 const TOC_STATE_KEY = 'vuepress_maker_toc_state'
 function getSavedTocState() {
   try {
+    if (typeof localStorage === 'undefined') return { show: true }
     const state = localStorage.getItem(TOC_STATE_KEY)
     return state ? JSON.parse(state) : { show: true }
   } catch (e) {
@@ -43,6 +44,7 @@ function getSavedTocState() {
 }
 function saveTocState(show) {
   try {
+    if (typeof localStorage === 'undefined') return
     localStorage.setItem(TOC_STATE_KEY, JSON.stringify({ show }))
   } catch (e) {
     console.warn('Failed to save toc state:', e)
@@ -53,26 +55,22 @@ export default {
     Sticker,
   },
   data() {
+    const saved = getSavedTocState()
     return {
       activeIndex: 0,
-      _isShow: null,
+      isShow: saved.show,
       scrollThrottleTimer: null
     }
   },
   computed: {
-    isShow() {
-      if (this._isShow === null) {
-        const saved = getSavedTocState()
-        this._isShow = saved.show
-      }
-      return this._isShow
+    hasHeaders() {
+      return !!(this.$page && this.$page.headers && this.$page.headers.length)
+    },
+    tocDisabled() {
+      return this.$frontmatter && this.$frontmatter.toc === false
     },
     visible() {
-      return (
-        this.$frontmatter &&
-        this.$frontmatter.toc !== false &&
-        !!(this.$page && this.$page.headers && this.$page.headers.length)
-      )
+      return this.hasHeaders && !this.tocDisabled
     },
     shouldShow() {
       return this.visible && this.isShow
@@ -85,6 +83,10 @@ export default {
     $route() {
       this.resetState()
     }
+  },
+  created() {
+    const saved = getSavedTocState()
+    this.isShow = saved.show
   },
   mounted() {
     this.$eventBus.$on('EV_TOGGLE_TOC', () => {
@@ -118,11 +120,11 @@ export default {
       this.activeIndex = 0
     },
     toggleToc() {
-      this._isShow = !this._isShow
-      saveTocState(this._isShow)
+      this.isShow = !this.isShow
+      saveTocState(this.isShow)
     },
     closeToc() {
-      this._isShow = false
+      this.isShow = false
       saveTocState(false)
     },
     scrollTocItemIntoView() {
