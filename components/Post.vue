@@ -67,6 +67,7 @@ import PostMeta from '@theme/components/PostMeta.vue'
 import PostNav from '@theme/components/PostNav.vue'
 import Reward from '@theme/components/Reward.vue'
 import Comments from '@theme/components/Comments.vue'
+import { getArticleProgress, saveReadingProgress, togglePostPin, isPostPinned } from '../util'
 export default {
   name: 'Post',
   components: {
@@ -75,6 +76,12 @@ export default {
     Comments,
     PostNav,
     Reward
+  },
+  data() {
+    return {
+      isPinned: false,
+      scrollSaveTimer: null
+    }
   },
   computed: {
     isShowReward() {
@@ -92,6 +99,63 @@ export default {
     },
     pageLink() {
       return `${this.$themeConfig.hostname}${this.$page.path}`;
+    }
+  },
+  mounted() {
+    this.initReadingProgress()
+    this.checkPinnedStatus()
+    this.bindScrollEvents()
+  },
+  beforeDestroy() {
+    this.unbindScrollEvents()
+    this.saveCurrentProgress()
+  },
+  methods: {
+    initReadingProgress() {
+      if (typeof window === 'undefined') return
+      const progress = getArticleProgress(this.$page.path)
+      if (progress && progress.scrollTop > 0) {
+        setTimeout(() => {
+          window.scrollTo(0, progress.scrollTop)
+        }, 300)
+      }
+    },
+    checkPinnedStatus() {
+      this.isPinned = isPostPinned(this.$page.path)
+    },
+    togglePin() {
+      togglePostPin(this.$page.path)
+      this.isPinned = !this.isPinned
+    },
+    bindScrollEvents() {
+      this._handleScroll = () => {
+        if (this.scrollSaveTimer) {
+          clearTimeout(this.scrollSaveTimer)
+        }
+        this.scrollSaveTimer = setTimeout(() => {
+          this.saveCurrentProgress()
+        }, 200)
+      }
+      window.addEventListener('scroll', this._handleScroll, { passive: true })
+    },
+    unbindScrollEvents() {
+      if (this._handleScroll) {
+        window.removeEventListener('scroll', this._handleScroll)
+      }
+      if (this.scrollSaveTimer) {
+        clearTimeout(this.scrollSaveTimer)
+      }
+    },
+    saveCurrentProgress() {
+      if (typeof window === 'undefined') return
+      const scrollTop = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0
+      const totalHeight = Math.max(
+        document.body.scrollHeight,
+        document.documentElement.scrollHeight,
+        document.body.offsetHeight,
+        document.documentElement.offsetHeight
+      ) - window.innerHeight
+      saveReadingProgress(this.$page.path, scrollTop, totalHeight)
     }
   }
 }

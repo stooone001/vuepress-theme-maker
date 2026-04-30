@@ -168,3 +168,90 @@ function resolveItem (item, pages, base, groupDepth = 1) {
     }
   }
 }
+
+const READING_PROGRESS_KEY = 'vuepress_maker_reading_progress'
+const PINNED_POSTS_KEY = 'vuepress_maker_pinned_posts'
+
+export function getReadingProgress() {
+  try {
+    const data = localStorage.getItem(READING_PROGRESS_KEY)
+    return data ? JSON.parse(data) : {}
+  } catch (e) {
+    return {}
+  }
+}
+
+export function saveReadingProgress(path, scrollTop, totalHeight) {
+  try {
+    const progress = getReadingProgress()
+    const percentage = totalHeight > 0 ? Math.min((scrollTop / totalHeight) * 100, 100) : 0
+    progress[path] = {
+      scrollTop,
+      totalHeight,
+      percentage: Math.round(percentage),
+      timestamp: Date.now()
+    }
+    localStorage.setItem(READING_PROGRESS_KEY, JSON.stringify(progress))
+  } catch (e) {
+    console.warn('Failed to save reading progress:', e)
+  }
+}
+
+export function getArticleProgress(path) {
+  const progress = getReadingProgress()
+  return progress[path] || null
+}
+
+export function getPinnedPosts() {
+  try {
+    const data = localStorage.getItem(PINNED_POSTS_KEY)
+    return data ? JSON.parse(data) : []
+  } catch (e) {
+    return []
+  }
+}
+
+export function savePinnedPosts(posts) {
+  try {
+    localStorage.setItem(PINNED_POSTS_KEY, JSON.stringify(posts))
+  } catch (e) {
+    console.warn('Failed to save pinned posts:', e)
+  }
+}
+
+export function isPostPinned(path) {
+  const pinnedPosts = getPinnedPosts()
+  return pinnedPosts.includes(path)
+}
+
+export function togglePostPin(path) {
+  const pinnedPosts = getPinnedPosts()
+  const index = pinnedPosts.indexOf(path)
+  if (index > -1) {
+    pinnedPosts.splice(index, 1)
+  } else {
+    pinnedPosts.unshift(path)
+  }
+  savePinnedPosts(pinnedPosts)
+  return pinnedPosts
+}
+
+export function sortPostsByPin(posts) {
+  const pinnedPosts = getPinnedPosts()
+  const pinned = []
+  const others = []
+  
+  posts.forEach(post => {
+    if (pinnedPosts.includes(post.path)) {
+      pinned.push(post)
+    } else {
+      others.push(post)
+    }
+  })
+  
+  pinned.sort((a, b) => {
+    return pinnedPosts.indexOf(a.path) - pinnedPosts.indexOf(b.path)
+  })
+  
+  return [...pinned, ...others]
+}
