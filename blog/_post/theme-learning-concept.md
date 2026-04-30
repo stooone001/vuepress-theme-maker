@@ -4,4 +4,7 @@ title: VuePress中的常用术语
 category: theme
 tags:
   - VuePress
+  - CSS
+  - HTML
+  - 教程
 ---

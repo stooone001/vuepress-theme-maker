@@ -5,6 +5,9 @@ category: theme
 cover: /images/screenshot.webp
 tags:
   - VuePress
+  - Vue
+  - 前端
+  - 教程
 ---
 ## 缘起
 
