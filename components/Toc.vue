@@ -82,12 +82,8 @@ export default {
     activeIndex() {
       this.scrollTocItemIntoView()
     },
-    $route: {
-      handler() {
-        this.resetState()
-        this.checkVisibility()
-      },
-      immediate: true
+    $route() {
+      this.resetState()
     }
   },
   mounted() {
@@ -120,11 +116,6 @@ export default {
   methods: {
     resetState() {
       this.activeIndex = 0
-    },
-    checkVisibility() {
-      if (!this.visible) {
-        this._isShow = false
-      }
     },
     toggleToc() {
       this._isShow = !this._isShow
