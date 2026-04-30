@@ -1,5 +1,5 @@
 <template>
-  <div class="theme-main__inner post">
+  <div class="theme-main__inner post" :class="postTagStyleClass">
     <article
       itemscope
       itemtype="https://schema.org/BlogPosting"
@@ -82,6 +82,13 @@ export default {
         return false;
       }
       return this.$themeConfig.reward.enable
+    },
+    postTagStyleClass() {
+      const tags = this.$frontmatter.tags
+      if (tags && tags.length > 0) {
+        return `tag-style--${tags[0]}`
+      }
+      return 'tag-style--default'
     },
     headerStyle() {
       if (!this.$frontmatter.cover) return;

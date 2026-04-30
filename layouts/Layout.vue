@@ -19,6 +19,7 @@
       </slot> 
     </div>
     <SvgSprite/>
+    <Mascot/>
   </div>
 </template>
 
@@ -33,6 +34,7 @@ import Post from '@theme/components/Post.vue'
 import FriendLink from '@theme/components/FriendLink.vue'
 import SideBar from '@theme/components/SideBar.vue'
 import SvgSprite from '@theme/components/SvgSprite.vue'
+import Mascot from '@theme/components/Mascot.vue'
 import { resolveSidebarItems } from '../util'
 export default {
   name: 'Layout',
@@ -46,7 +48,8 @@ export default {
     Post,
     SideBar,
     FriendLink,
-    SvgSprite
+    SvgSprite,
+    Mascot
   },
   data () {
     return {

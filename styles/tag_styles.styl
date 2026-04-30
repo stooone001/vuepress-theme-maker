@@ -1,0 +1,246 @@
+$tagStyles = {
+  'VuePress': {
+    light: {
+      accentColor: #3eaf7c,
+      cardBg: #f0fff4,
+      borderColor: #9ae6b4,
+      textColor: #22543d
+    },
+    dark: {
+      accentColor: #4ade80,
+      cardBg: #1a2e1f,
+      borderColor: #166534,
+      textColor: #86efac
+    }
+  },
+  'JavaScript': {
+    light: {
+      accentColor: #f7df1e,
+      cardBg: #fffbeb,
+      borderColor: #fbbf24,
+      textColor: #78350f
+    },
+    dark: {
+      accentColor: #facc15,
+      cardBg: #2e2a00,
+      borderColor: #ca8a04,
+      textColor: #fde047
+    }
+  },
+  'Vue': {
+    light: {
+      accentColor: #42b883,
+      cardBg: #ecfdf5,
+      borderColor: #34d399,
+      textColor: #064e3b
+    },
+    dark: {
+      accentColor: #42d392,
+      cardBg: #1a3328,
+      borderColor: #16a34a,
+      textColor: #6ee7b7
+    }
+  },
+  'React': {
+    light: {
+      accentColor: #61dafb,
+      cardBg: #f0f9ff,
+      borderColor: #7dd3fc,
+      textColor: #0c4a6e
+    },
+    dark: {
+      accentColor: #61dafb,
+      cardBg: #002b3d,
+      borderColor: #0284c7,
+      textColor: #7dd3fc
+    }
+  },
+  'TypeScript': {
+    light: {
+      accentColor: #3178c6,
+      cardBg: #eff6ff,
+      borderColor: #93c5fd,
+      textColor: #1e3a5f
+    },
+    dark: {
+      accentColor: #3178c6,
+      cardBg: #1a2d4a,
+      borderColor: #1d4ed8,
+      textColor: #93c5fd
+    }
+  },
+  'Node.js': {
+    light: {
+      accentColor: #339933,
+      cardBg: #f0fdf4,
+      borderColor: #86efac,
+      textColor: #14532d
+    },
+    dark: {
+      accentColor: #339933,
+      cardBg: #1a2e1f,
+      borderColor: #16a34a,
+      textColor: #86efac
+    }
+  },
+  'CSS': {
+    light: {
+      accentColor: #1572b6,
+      cardBg: #eff6ff,
+      borderColor: #93c5fd,
+      textColor: #1e40af
+    },
+    dark: {
+      accentColor: #264de4,
+      cardBg: #1a2545,
+      borderColor: #3b82f6,
+      textColor: #93c5fd
+    }
+  },
+  'HTML': {
+    light: {
+      accentColor: #e34c26,
+      cardBg: #fff7ed,
+      borderColor: #fdba74,
+      textColor: #7c2d12
+    },
+    dark: {
+      accentColor: #e34c26,
+      cardBg: #3d1a10,
+      borderColor: #c2410c,
+      textColor: #fdba74
+    }
+  },
+  'Python': {
+    light: {
+      accentColor: #3776ab,
+      cardBg: #eff6ff,
+      borderColor: #93c5fd,
+      textColor: #1e3a8a
+    },
+    dark: {
+      accentColor: #3776ab,
+      cardBg: #1a2a4a,
+      borderColor: #1d4ed8,
+      textColor: #93c5fd
+    }
+  },
+  'theme': {
+    light: {
+      accentColor: #8b5cf6,
+      cardBg: #f5f3ff,
+      borderColor: #c4b5fd,
+      textColor: #4c1d95
+    },
+    dark: {
+      accentColor: #8b5cf6,
+      cardBg: #2a1a4a,
+      borderColor: #6d28d9,
+      textColor: #c4b5fd
+    }
+  },
+  'maker': {
+    light: {
+      accentColor: #ec4899,
+      cardBg: #fdf2f8,
+      borderColor: #f9a8d4,
+      textColor: #831843
+    },
+    dark: {
+      accentColor: #ec4899,
+      cardBg: #4a1a33,
+      borderColor: #db2777,
+      textColor: #f9a8d4
+    }
+  },
+  'animation': {
+    light: {
+      accentColor: #f59e0b,
+      cardBg: #fffbeb,
+      borderColor: #fcd34d,
+      textColor: #78350f
+    },
+    dark: {
+      accentColor: #f59e0b,
+      cardBg: #4a3a1a,
+      borderColor: #d97706,
+      textColor: #fcd34d
+    }
+  },
+  'tutorial': {
+    light: {
+      accentColor: #06b6d4,
+      cardBg: #ecfeff,
+      borderColor: #67e8f9,
+      textColor: #164e63
+    },
+    dark: {
+      accentColor: #06b6d4,
+      cardBg: #1a3a4a,
+      borderColor: #0891b2,
+      textColor: #67e8f9
+    }
+  }
+}
+
+.tag-style--default
+  .article-item
+    border-left: 3px solid var(--theme-accent-color)
+    background var(--theme-card-background)
+  .post
+    .article__header
+      background-color: var(--theme-accent-color-01)
+    .article__header--hasCover
+      .article__header-con
+        background: linear-gradient(transparent, rgba(0, 0, 0, 0.75))
+    .article-copyright
+      border-left: 3px solid var(--theme-accent-color)
+
+for tag, style in $tagStyles
+  .tag-style--{tag}
+    .article-item
+      border-left: 3px solid style.light.accentColor
+      background-color: style.light.cardBg
+      border-color: style.light.borderColor
+      .article-title a
+        color: style.light.textColor
+      .article-desc
+        color: style.light.textColor
+      .article-meta
+        color: style.light.textColor
+    .post
+      .article__header
+        background-color: alpha(style.light.accentColor, 0.1)
+        .post-title
+          color: style.light.textColor
+      .article__header--hasCover
+        .article__header-con
+          background: linear-gradient(transparent, alpha(style.light.accentColor, 0.7))
+      .article-copyright
+        border-left: 3px solid style.light.accentColor
+        background-color: alpha(style.light.accentColor, 0.05)
+
+html.dark
+  for tag, style in $tagStyles
+    .tag-style--{tag}
+      .article-item
+        border-left: 3px solid style.dark.accentColor
+        background-color: style.dark.cardBg
+        border-color: style.dark.borderColor
+        .article-title a
+          color: style.dark.textColor
+        .article-desc
+          color: style.dark.textColor
+        .article-meta
+          color: style.dark.textColor
+      .post
+        .article__header
+          background-color: alpha(style.dark.accentColor, 0.1)
+          .post-title
+            color: style.dark.textColor
+        .article__header--hasCover
+          .article__header-con
+            background: linear-gradient(transparent, alpha(style.dark.accentColor, 0.7))
+        .article-copyright
+          border-left: 3px solid style.dark.accentColor
+          background-color: alpha(style.dark.accentColor, 0.05)
