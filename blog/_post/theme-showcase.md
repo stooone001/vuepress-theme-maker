@@ -4,6 +4,9 @@ title: Maker Theme Markdown 语法示例
 category: theme
 tags:
   - VuePress
+  - 工具
+  - 教程
+  - 分享
 ---
 ## Heading (h2)
 
