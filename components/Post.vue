@@ -4,6 +4,15 @@
       itemscope
       itemtype="https://schema.org/BlogPosting"
     >
+      <button
+        class="pin-btn"
+        :class="{'pinned': isPinned}"
+        @click="togglePin"
+        :title="isPinned ? '取消置顶' : '置顶文章'"
+      >
+        <span v-if="isPinned">📌 已置顶</span>
+        <span v-else>📌 置顶</span>
+      </button>
       <header v-if="$frontmatter.cover" :style="headerStyle" class="article__header--hasCover">
         <div class="article__header-con">
           <PostMeta
@@ -238,4 +247,30 @@ abbr
 @media (max-width: $MQMobile)
   .post-title
     margin-top 0
+.pin-btn
+  position: fixed
+  top: 1rem
+  left: calc($sidebarWidth + 2rem)
+  z-index: 100
+  padding: 0.5rem 1rem
+  border-radius: 20px
+  border: none
+  cursor: pointer
+  font-size: 0.9rem
+  transition: all 0.3s ease
+  background: var(--theme-border-color)
+  color: var(--theme-foreground-color)
+  opacity: 0.7
+  &:hover
+    opacity: 1
+    transform: scale(1.05)
+  &.pinned
+    background: var(--theme-accent-color)
+    color: #fff
+    opacity: 0.9
+@media (max-width: $MQNarrow)
+  .pin-btn
+    left: 1rem
+    top: auto
+    bottom: 6rem
 </style>
